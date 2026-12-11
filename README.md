@@ -43,6 +43,22 @@ and it syncs to a shared dashboard and PDF report once back online.
    as an app, and grant camera permission the first time they capture a photo.
 8. Fill in real outlet names at `/outlets` after first login (only outlet codes are seeded).
 
+## Resetting a user's password (self-hosted Supabase)
+
+On the server that runs the self-hosted Supabase stack (needs `docker` access and the app's
+`.env.local`):
+
+```bash
+scripts/reset-password.sh --list                        # show all users and last sign-in
+scripts/reset-password.sh someone@example.com           # set a random password and print it
+scripts/reset-password.sh someone@example.com 'NewPass' # set a password you choose (min 6 chars)
+```
+
+The script updates the user in `auth.users`, then logs in through the auth API to confirm the new
+password works. If the user is banned it says so instead of lifting the ban. If your container or
+API port differs, override `DB_CONTAINER` (default `supabase-db`) or `API_URL` (default
+`http://127.0.0.1:54321`).
+
 ## How the offline flow works
 
 - Starting and filling out an audit never needs a connection — everything is written straight to
